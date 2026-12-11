@@ -104,7 +104,7 @@ export default async function AdminOrders({
           <tbody>
             {orders.map((o) => (
               <tr key={o.id} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
-                <td className="px-4 py-3 font-mono">
+                <td className="whitespace-nowrap px-4 py-3 font-mono">
                   <Link href={`/admin/orders/${o.id}`} className="text-brand hover:underline">{o.code}</Link>
                   {o.admin_note?.includes("MISMATCH") && <span className="ml-2 text-xs text-rose-600">⚠</span>}
                 </td>

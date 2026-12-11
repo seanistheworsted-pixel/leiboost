@@ -19,7 +19,7 @@ export default function AmountPicker({ presets, min, max, initial }: { presets: 
           </button>
         ))}
       </div>
-      <label className="mt-4 block text-sm font-medium">Amount (₱)
+      <label className="mt-4 block text-sm font-medium"><span className="block">Amount (₱)</span>
         <input
           name="amount"
           type="number"
@@ -30,7 +30,7 @@ export default function AmountPicker({ presets, min, max, initial }: { presets: 
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder={`${min}–${max.toLocaleString("en-PH")}`}
-          className="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-neutral-900 sm:w-60"
+          className="mt-1.5 block w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-neutral-900 sm:w-60"
         />
       </label>
     </div>

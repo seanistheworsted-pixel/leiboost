@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { peso, num, fmtDate } from "@/lib/site";
+import { peso, num } from "@/lib/site";
 import StatusBadge from "@/components/StatusBadge";
 
 export type OrderListRow = {
@@ -17,7 +17,7 @@ export default function OrderTable({ orders, hrefBase }: { orders: OrderListRow[
           <tr>
             <th className="px-4 py-3 font-medium">Order</th>
             <th className="px-4 py-3 font-medium">Service</th>
-            <th className="px-4 py-3 font-medium">Link</th>
+            <th className="hidden px-4 py-3 font-medium 2xl:table-cell">Link</th>
             <th className="px-4 py-3 font-medium">Amount</th>
             <th className="px-4 py-3 font-medium">Status</th>
             <th className="px-4 py-3 font-medium">Date</th>
@@ -26,15 +26,15 @@ export default function OrderTable({ orders, hrefBase }: { orders: OrderListRow[
         <tbody>
           {orders.map((o) => (
             <tr key={o.id} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
-              <td className="px-4 py-3 font-mono"><Link href={`${hrefBase}/${hrefBase.startsWith("/admin") ? o.id : o.code}`} className="text-brand hover:underline">{o.code}</Link></td>
-              <td className="px-4 py-3">{num(o.qty)} {o.package_name}</td>
-              <td className="max-w-[14rem] truncate px-4 py-3 text-neutral-600">{o.target_url}</td>
+              <td className="whitespace-nowrap px-4 py-3 font-mono"><Link href={`${hrefBase}/${hrefBase.startsWith("/admin") ? o.id : o.code}`} className="text-brand hover:underline">{o.code}</Link></td>
+              <td className="min-w-[10rem] px-4 py-3">{num(o.qty)} {o.package_name}</td>
+              <td className="hidden max-w-[12rem] truncate px-4 py-3 text-neutral-600 2xl:table-cell">{o.target_url}</td>
               <td className="whitespace-nowrap px-4 py-3">
                 {peso(o.amount)}
                 {!!o.refunded_amount && <span className="block text-xs text-emerald-700">−{peso(o.refunded_amount)} refunded</span>}
               </td>
               <td className="px-4 py-3"><StatusBadge status={o.status} /></td>
-              <td className="whitespace-nowrap px-4 py-3 text-neutral-500">{fmtDate(o.created_at)}</td>
+              <td className="whitespace-nowrap px-4 py-3 text-neutral-500">{new Date(o.created_at).toLocaleDateString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium" })}</td>
             </tr>
           ))}
         </tbody>
