@@ -7,6 +7,10 @@ export const dynamic = "force-dynamic";
 type Platform = { id: number; slug: string; name: string; packages: Pkg[] };
 
 async function getCatalogue(): Promise<Platform[]> {
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.error("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set — add them in Vercel → Settings → Environment Variables, then redeploy.");
+    return [];
+  }
   const { data, error } = await db()
     .from("platforms")
     .select("id, slug, name, packages(slug, name, qty, price_php, delivery_note, refill_days, sort_order, active)")
