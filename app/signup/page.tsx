@@ -11,6 +11,12 @@ const ERRORS: Record<string, string> = {
   email: "Please enter a valid email address.",
   short: "Password must be at least 8 characters.",
   exists: "An account with this email already exists. Log in instead.",
+  user_already_exists: "An account with this email already exists. Log in instead.",
+  over_email_send_rate_limit: "Too many sign-ups right now — please try again in an hour.",
+  weak_password: "That password is too weak. Use at least 8 characters with letters and numbers.",
+  signup_disabled: "Sign-ups are currently turned off.",
+  email_address_invalid: "That email address can't be used. Try another one.",
+  setup: "Accounts aren't available yet — the site is still being set up.",
   failed: "Couldn't create the account. Please try again.",
 };
 

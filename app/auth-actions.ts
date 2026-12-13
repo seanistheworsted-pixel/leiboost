@@ -16,6 +16,7 @@ export async function signUp(formData: FormData) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) back("/signup", { error: "email", next });
   if (password.length < 8) back("/signup", { error: "short", next });
 
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) back("/signup", { error: "setup", next });
   const supabase = await authClient();
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -25,7 +26,11 @@ export async function signUp(formData: FormData) {
       emailRedirectTo: `${SITE_URL}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });
-  if (error) back("/signup", { error: error.code === "user_already_exists" ? "exists" : "failed", next });
+  if (error) {
+    console.error("signUp failed", error.code, error.message);
+    const known = ["user_already_exists", "over_email_send_rate_limit", "weak_password", "signup_disabled", "email_address_invalid"];
+    back("/signup", { error: known.includes(error.code ?? "") ? error.code! : "failed", next });
+  }
   // If email confirmation is ON, there's no session yet.
   if (!data.session) back("/login", { notice: "check-email", next });
   redirect(next);
@@ -35,6 +40,7 @@ export async function signIn(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const next = safeNext(formData.get("next"));
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) back("/login", { error: "setup", next });
   const supabase = await authClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) back("/login", { error: error.code === "email_not_confirmed" ? "unconfirmed" : "invalid", next });

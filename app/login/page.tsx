@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Log in" };
 const ERRORS: Record<string, string> = {
   invalid: "Wrong email or password.",
   unconfirmed: "Please confirm your email first — check your inbox for the link.",
+  setup: "Accounts aren't available yet — the site is still being set up.",
   link: "That link has expired or was already used. Log in, or request a new one.",
 };
 
